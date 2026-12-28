@@ -5,12 +5,12 @@ int cnt = 0;
 int K = -1;
 
 int func(int state, long long curr) {
-    // �١������
+    // ベース条件
     if (curr > K) return 0;
-    // 3,5,7���٤Ƥ����äƤ�����
+    // 3,5,7すべてが入っている場合
     if (0b111 == state) cnt++;
 
-    // �Х��ʥ�����Ѥ��ơ��ƿ��ͤ��Ȥ��Ƥ��뤫��ɾ���Ǥ���褦�ˤ���
+    // バイナリを利用して、各数値が使われているかを評価できるようにする
     func(0b001 | state, curr*10 + 3);
     func(0b010 | state, curr*10 + 5);
     func(0b100 | state, curr*10 + 7);
